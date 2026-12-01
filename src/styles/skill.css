@@ -154,6 +154,19 @@
   width: 3.3cqw;
   height: 3.3cqw;
 }
+/* Icons8 の線のアイコン：形だけを mask で使い、色は文字の色（currentColor） */
+.st-ic {
+  display: block;
+  width: 3.3cqw;
+  height: 3.3cqw;
+  background: currentColor;
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+}
+.st-node.is-cap .st-ic {
+  width: 4.4cqw;
+  height: 4.4cqw;
+}
 .st-node.is-cap {
   width: 9cqw;
   height: 9cqw;
@@ -205,7 +218,8 @@
   color: #16181e;
   box-shadow: 0 0 0 3px #0c0d11, 0 0 0 4.5px #ece8df;
 }
-.st-root svg {
+.st-root svg,
+.st-root .st-ic {
   width: 5.4cqw;
   height: 5.4cqw;
 }

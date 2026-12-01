@@ -349,6 +349,12 @@ export function SettingsScreen({ onBack, onToast }: Props) {
             </span>
           </div>
           <p className="field-help settings-about">サーバーを使わず、記録はこの端末の中だけに保存します。「Cmd に保存」をオンにしたときだけ、自分の GitHub のリポジトリに送ります。</p>
+          <p className="field-help settings-about">
+            スキルツリーのアイコン：
+            <a href="https://icons8.jp/" target="_blank" rel="noopener noreferrer">
+              Icons8
+            </a>
+          </p>
         </div>
         <CalcHelp />
       </div>

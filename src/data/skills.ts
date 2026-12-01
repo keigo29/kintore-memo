@@ -45,19 +45,22 @@ const SCALE: Record<string, number> = { chest: 1, back: 1, legs: 1, shoulders: 0
 const roundNice = (n: number) => (n < 10 ? Math.max(1, Math.round(n)) : Math.round(n / 5) * 5)
 
 /**
- * スキルのアイコン：スキルの中身に合わせる（同じ段は、どの系統でも同じでよい）
- *   1  始めの一歩 → 足あと　2a 積み上げ → 重なった層　2b 習慣 → カレンダー
- *   3a 鍛錬 → ダンベル　3b 突破（自己ベスト） → トロフィー／継続（体幹） → 炎
- *   4  重量の達成目標 → 的（腕だけ力こぶ）／体幹の極み → 王冠
+ * スキルのアイコン（Icons8 の Fluency Systems Regular。線のアイコンで Lucide に近い。src/assets/skill-icons/）
+ *   1  始めの一歩 → その系統の体の部分（胸・持ち上げる人・曲げた腕・背中・脚・腹筋）
+ *   2a 積み上げ → 重なった層 ・ 2b 習慣 → カレンダー
+ *   3a 鍛錬 → その系統の代表の種目（ベンチプレス・バーベル・ボクシング・懸垂・スクワット・プランク）
+ *   3b 突破（自己ベスト） → トロフィー／継続（体幹） → くり返し
+ *   4  重量の達成目標 → メダル／体幹の極み → 王冠
+ *   まん中の根っこはダンベル
  */
-const BASE_ICONS = { '1': 'Footprints', '2a': 'Layers', '2b': 'CalendarCheck', '3a': 'Dumbbell', '3b': 'Trophy', '4': 'Target' } as const
+const BASE_ICONS = { '2a': 'layers', '2b': 'calendar', '3b': 'trophy', '4': 'medal' } as const
 const ICON_TABLE = {
-  chest: BASE_ICONS,
-  shoulders: BASE_ICONS,
-  arms: { ...BASE_ICONS, '4': 'BicepsFlexed' },
-  back: BASE_ICONS,
-  legs: BASE_ICONS,
-  core: { ...BASE_ICONS, '3b': 'Flame', '4': 'Crown' },
+  chest: { ...BASE_ICONS, '1': 'chest', '3a': 'bench-press' },
+  shoulders: { ...BASE_ICONS, '1': 'weightlift', '3a': 'barbell' },
+  arms: { ...BASE_ICONS, '1': 'triceps', '3a': 'boxing' },
+  back: { ...BASE_ICONS, '1': 'torso', '3a': 'pullups' },
+  legs: { ...BASE_ICONS, '1': 'leg', '3a': 'squats' },
+  core: { ...BASE_ICONS, '1': 'abs', '3a': 'plank', '3b': 'repeat', '4': 'crown' },
 } as const
 
 export type SkillIcon = (typeof ICON_TABLE)[keyof typeof ICON_TABLE][SkillSlot]
@@ -67,7 +70,7 @@ export type SkillDef = {
   group: MuscleGroup
   slot: SkillSlot
   name: string
-  /** アイコン（SkillTreeView の SKILL_ICONS の名前） */
+  /** アイコン（src/assets/skill-icons/ のファイル名） */
   icon: SkillIcon
   metric: SkillMetric
   need: number

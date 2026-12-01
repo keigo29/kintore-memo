@@ -149,3 +149,8 @@ Cmd の中でノートと表に作り直され、AI で分析できます。
 - トークン：Fine-grained personal access token。対象は Cmd だけ、権限は Contents の Read and write、期限つき
 - トークンはその端末の localStorage にだけ保存します。サイトのコードにも、書き出すバックアップにも入りません
 - 送り先は GitHub（api.github.com）だけです
+
+## アイコン
+
+- ふだんのアイコンは Lucide（lucide-react）
+- スキルツリーのスキルのアイコンは Icons8 の Fluency Systems Regular（`src/assets/skill-icons/`。Lucide に近い線のアイコン）。形だけを CSS の mask で使い、色は解放・挑戦中・未解放に合わせる。出典は設定の「このアプリについて」に載せている

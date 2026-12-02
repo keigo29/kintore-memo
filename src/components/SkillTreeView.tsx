@@ -1,5 +1,3 @@
-import { BicepsFlexed, CalendarCheck, Crown, Dumbbell, Flame, Footprints, Layers, Target, Trophy } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
 import { useEffect, useMemo, useRef } from 'react'
 import { BRANCHES, SLOTS } from '../data/skills'
 import type { SkillIcon, SkillState, SkillTree } from '../data/skills'
@@ -33,16 +31,13 @@ const PLACE: Record<string, [number, number]> = {
   '4': [470, 0],
 }
 
-const ICONS: Record<SkillIcon, LucideIcon> = {
-  BicepsFlexed,
-  CalendarCheck,
-  Crown,
-  Dumbbell,
-  Flame,
-  Footprints,
-  Layers,
-  Target,
-  Trophy,
+/** アイコンの画像（Icons8 の Fluency Systems Regular の PNG）。形だけを使い、色は CSS の mask で文字の色にする */
+const ICON_FILES = import.meta.glob<string>('../assets/skill-icons/*.png', { eager: true, import: 'default', query: '?url' })
+const iconUrl = (name: string) => ICON_FILES[`../assets/skill-icons/${name}.png`]
+
+/** 線のアイコン（色は currentColor。解放・挑戦中・未解放の色はいままでどおり CSS で決まる） */
+function SkillIconView({ name }: { name: SkillIcon | 'dumbbell' }) {
+  return <span className="st-ic" style={{ '--ic': `url("${iconUrl(name)}")` } as React.CSSProperties} aria-hidden />
 }
 
 const pt = (r: number, deg: number): Pt => ({
@@ -324,11 +319,10 @@ export function SkillTreeView({ tree, selected, onSelect, fresh, onPlayed, label
           )
         })}
       <span className="st-node st-root" style={{ left: `${(CX / TREE_W) * 100}%`, top: `${(CY / TREE_H) * 100}%` }} aria-hidden>
-        <Dumbbell strokeWidth={2} />
+        <SkillIconView name="dumbbell" />
       </span>
       {skills.map((s) => {
         const p = pos.get(s.def.id)!
-        const Icon = ICONS[s.def.icon]
         const on = s.unlockedAt !== null
         const pct = Math.min(100, Math.round((s.value / s.def.need) * 100))
         const name = BRANCHES.find((b) => b.group === s.def.group)!.name
@@ -354,7 +348,7 @@ export function SkillTreeView({ tree, selected, onSelect, fresh, onPlayed, label
             aria-pressed={selected === s.def.id}
             onClick={() => onSelect(s.def.id)}
           >
-            <Icon strokeWidth={2} aria-hidden />
+            <SkillIconView name={s.def.icon} />
           </button>
         )
       })}

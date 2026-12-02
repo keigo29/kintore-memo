@@ -2186,3 +2186,10 @@
   -webkit-touch-callout: default;
   user-select: auto;
 }
+
+/* 種目を選ぶ：見つからないときの「新しく作る」 */
+.picker-empty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}

@@ -1,16 +1,18 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Search } from 'lucide-react'
+import { Plus, Search } from 'lucide-react'
 import { useState } from 'react'
 import { db } from '../data/db'
 import { normalize } from '../data/exercises'
 import { MUSCLE_GROUPS, groupColor } from '../data/muscleGroups'
 import type { MuscleGroup } from '../data/muscleGroups'
 import { Dialog } from './Dialog'
+import { ExerciseFormDialog } from './ExerciseFormDialog'
 
 /*
   トレーニング中に種目を選ぶ
   ・筋群で絞り込み＋検索（種目の画面と同じ探し方）
   ・すでに入れた種目には「追加済み」の札（同じ種目を2回入れてもよい）
+  ・ない種目は、ここで新しく作れる（探していた言葉と筋群を入れておく）。作ったらそのまま選ぶ
 */
 type Props = {
   addedIds: string[]
@@ -21,7 +23,20 @@ type Props = {
 export function ExercisePickerDialog({ addedIds, onPick, onClose }: Props) {
   const [group, setGroup] = useState<MuscleGroup | null>(null)
   const [query, setQuery] = useState('')
+  const [creating, setCreating] = useState(false)
   const all = useLiveQuery(() => db.exercises.toArray(), [])
+
+  if (creating) {
+    return (
+      <ExerciseFormDialog
+        defaultName={query.trim()}
+        defaultGroup={group ?? undefined}
+        onCreated={(e) => onPick(e.id)}
+        onClose={() => setCreating(false)}
+        onDone={() => setCreating(false)}
+      />
+    )
+  }
 
   const key = normalize(query)
   const list = (all ?? [])
@@ -34,6 +49,10 @@ export function ExercisePickerDialog({ addedIds, onPick, onClose }: Props) {
       onClose={onClose}
       footer={
         <>
+          <button type="button" className="btn" onClick={() => setCreating(true)}>
+            <Plus strokeWidth={2} aria-hidden />
+            新しい種目を作る
+          </button>
           <span className="spacer" />
           <button type="button" className="btn" onClick={onClose}>
             閉じる
@@ -71,7 +90,13 @@ export function ExercisePickerDialog({ addedIds, onPick, onClose }: Props) {
       </div>
 
       {list.length === 0 ? (
-        <p className="field-help">見つかりませんでした。種目のタブから追加できます</p>
+        <div className="picker-empty">
+          <p className="field-help">見つかりませんでした</p>
+          <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}>
+            <Plus strokeWidth={2} aria-hidden />
+            {query.trim() ? `「${query.trim()}」を新しく作る` : '新しい種目を作る'}
+          </button>
+        </div>
       ) : (
         <ul className="list picker-list">
           {list.map((e) => (

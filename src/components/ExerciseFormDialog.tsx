@@ -15,13 +15,17 @@ type Props = {
   exercise?: Exercise
   /** 追加のとき、最初に選んでおく筋群（絞り込み中の筋群など） */
   defaultGroup?: MuscleGroup
+  /** 追加のとき、最初に入れておく名前（探していた言葉など） */
+  defaultName?: string
+  /** 追加できたら、作った種目を渡す（トレーニング中なら、そのまま入れるため） */
+  onCreated?: (exercise: Exercise) => void
   onClose: () => void
   onDone: (message: string) => void
 }
 
-export function ExerciseFormDialog({ exercise, defaultGroup, onClose, onDone }: Props) {
+export function ExerciseFormDialog({ exercise, defaultGroup, defaultName, onCreated, onClose, onDone }: Props) {
   const isEdit = Boolean(exercise)
-  const [name, setName] = useState(exercise?.name ?? '')
+  const [name, setName] = useState(exercise?.name ?? defaultName ?? '')
   const [group, setGroup] = useState<MuscleGroup>(exercise?.muscleGroup ?? defaultGroup ?? 'chest')
   const [bodyweight, setBodyweight] = useState(exercise?.isBodyweight ?? false)
   const [error, setError] = useState<string | null>(null)
@@ -48,7 +52,8 @@ export function ExerciseFormDialog({ exercise, defaultGroup, onClose, onDone }: 
       await updateExercise(exercise.id, input)
       onDone('保存しました')
     } else {
-      await addExercise(input)
+      const created = await addExercise(input)
+      onCreated?.(created)
       onDone(`「${trimmed}」を追加しました`)
     }
   }
